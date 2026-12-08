@@ -1,0 +1,35 @@
+{
+  "country": "Philippines",
+  "hotlines": [
+    {
+      "name": "NCMH Crisis Hotline",
+      "number": "1553",
+      "tel": "1553",
+      "description": "National Center for Mental Health crisis line (nationwide, toll-free)"
+    },
+    {
+      "name": "NCMH Mobile",
+      "number": "0917-899-8727",
+      "tel": "+639178998727",
+      "description": "National Center for Mental Health mobile crisis line"
+    },
+    {
+      "name": "Hopeline Philippines",
+      "number": "0917-558-4673",
+      "tel": "+639175584673",
+      "description": "24/7 emotional support and suicide prevention hotline"
+    },
+    {
+      "name": "In Touch Community Services",
+      "number": "(02) 8893-7603",
+      "tel": "+63288937603",
+      "description": "Crisis line offering emotional support"
+    }
+  ],
+  "emergency": {
+    "name": "National Emergency Hotline",
+    "number": "911",
+    "tel": "911",
+    "description": "Police, fire, and medical emergency response"
+  }
+}

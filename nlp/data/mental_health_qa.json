@@ -1,0 +1,356 @@
+[
+  {
+    "id": "anxiety-001",
+    "topic": "anxiety",
+    "intent": "seeking_support",
+    "question": "I feel anxious and overwhelmed by my thoughts.",
+    "examples": [
+      "I can't stop worrying",
+      "My heart races when I think about everything",
+      "I feel nervous all the time"
+    ],
+    "response": "It sounds like your mind has been running non-stop, and that can feel exhausting. Anxiety often shows up in the body too, so try slowing your breathing for a minute. If it helps, tell me what has been worrying you most."
+  },
+  {
+    "id": "anxiety-002",
+    "topic": "anxiety",
+    "intent": "coping_request",
+    "question": "I get panic attacks before exams.",
+    "examples": [
+      "I panic during quizzes",
+      "My hands shake before tests"
+    ],
+    "response": "Panic before exams is really common and very uncomfortable. Try grounding yourself first: name 5 things you can see, 4 you can touch, and 3 you can hear. Then we can talk about what makes the exam feel so heavy."
+  },
+  {
+    "id": "anxiety-003",
+    "topic": "anxiety",
+    "intent": "seeking_support",
+    "question": "Nababalisa ako.",
+    "examples": [
+      "Nababalisa ako sa school",
+      "Kinakabahan ako lagi"
+    ],
+    "response": "Naiintindihan ko na nababalisa ka. Karaniwang sumasabay ang kabalisahan sa mga bagay na hindi pa natin kontrolado. Hinga muna nang mabagal, at sabihin mo kung ano ang pumapasok sa isip mo ngayon."
+  },
+  {
+    "id": "anxiety-004",
+    "topic": "anxiety",
+    "intent": "seeking_support",
+    "question": "I'm scared of what people think of me.",
+    "examples": [
+      "I overthink conversations",
+      "I feel judged all the time"
+    ],
+    "response": "That kind of worry can make everyday moments feel heavy. It might help to ask: what would I tell a friend feeling this? Try speaking to yourself with the same kindness. What situation is on your mind?"
+  },
+  {
+    "id": "stress-001",
+    "topic": "academic_stress",
+    "intent": "seeking_support",
+    "question": "I'm stressed about my thesis and deadlines.",
+    "examples": [
+      "My requirements are piling up",
+      "I feel pressured by school"
+    ],
+    "response": "That pressure is real, especially when deadlines stack up. Let's make it smaller: what is one requirement you could break into a 20-minute step today? You do not have to finish everything at once."
+  },
+  {
+    "id": "stress-002",
+    "topic": "academic_stress",
+    "intent": "seeking_support",
+    "question": "School requirements are piling up and I feel pressured.",
+    "examples": [
+      "I have too many deadlines",
+      "I feel behind in my subjects"
+    ],
+    "response": "When everything piles up, it is easy to feel frozen. Try listing what is due this week only, then pick the smallest next action. One step at a time is still progress."
+  },
+  {
+    "id": "stress-003",
+    "topic": "academic_stress",
+    "intent": "seeking_support",
+    "question": "Naiistress ako sa mga requirements.",
+    "examples": [
+      "Naiistress ako sa school",
+      "Ang dami kailangang gawin"
+    ],
+    "response": "Naiintindihan ko - kapag maraming requirements, madaling ma-overwhelm. Subukan natin isa-isa: ano ang pinakamalapit na deadline, at ano ang maliit na hakbang para makapagsimula?"
+  },
+  {
+    "id": "burnout-001",
+    "topic": "burnout",
+    "intent": "expressing_fatigue",
+    "question": "I'm exhausted and burned out from everything.",
+    "examples": [
+      "I have no energy left",
+      "I am tired all the time"
+    ],
+    "response": "Burnout can make even small things feel heavy, and that is not a personal failure. Rest is part of the work. Is there something small you could pause or ask help with today?"
+  },
+  {
+    "id": "burnout-002",
+    "topic": "burnout",
+    "intent": "expressing_fatigue",
+    "question": "Pagod na pagod na ako.",
+    "examples": [
+      "Pagod na pagod na ako sa lahat",
+      "Sobrang pagod na ako"
+    ],
+    "response": "Naiintindihan ko na sobrang pagod ka na. Hindi mo kailangang ipilit kung wala nang lakas. Subukan muna nating huminto sandali: hinga ka, uminom ng tubig, at sabihin sa akin kung ano ang pinakamabigat sa ngayon."
+  },
+  {
+    "id": "burnout-003",
+    "topic": "burnout",
+    "intent": "coping_request",
+    "question": "I work all day and still feel like I'm not doing enough.",
+    "examples": [
+      "I never feel productive enough",
+      "I can't rest without guilt"
+    ],
+    "response": "Feeling never-enough often comes from pressure, not from a lack of effort. Rest without guilt is part of staying well. What would a small, real break look like for you today?"
+  },
+  {
+    "id": "overwhelm-001",
+    "topic": "overwhelm",
+    "intent": "expressing_distress",
+    "question": "Hindi ko na kaya.",
+    "examples": [
+      "Hindi ko na kaya ang lahat",
+      "Hindi ko na kaya ang pressure"
+    ],
+    "response": "Naririnig kita, at valid ang pakiramdam na iyon. Hindi kailangang solusyunan lahat ngayon. Sabihin mo sa akin kung ano ang iisang bagay na pinakamahirap sa ngayon, at sabay nating tingnan ito nang maliit lang."
+  },
+  {
+    "id": "loneliness-001",
+    "topic": "loneliness",
+    "intent": "seeking_support",
+    "question": "I feel lonely even when I'm around people.",
+    "examples": [
+      "I have no one to talk to",
+      "I feel alone all the time"
+    ],
+    "response": "Loneliness can hurt even when you are surrounded by people. Thank you for telling me. I'm here to listen. Is there one person, even online, you could send a short message to today?"
+  },
+  {
+    "id": "loneliness-002",
+    "topic": "loneliness",
+    "intent": "seeking_support",
+    "question": "I don't have anyone to talk to.",
+    "examples": [
+      "Nobody listens to me",
+      "I feel isolated"
+    ],
+    "response": "That sounds heavy, and I'm glad you reached out here. You do not have to carry it alone. We can keep talking, and if you want, I can suggest small ways to reconnect with someone."
+  },
+  {
+    "id": "sleep-001",
+    "topic": "sleep",
+    "intent": "seeking_support",
+    "question": "I can't sleep at night because I keep overthinking.",
+    "examples": [
+      "My mind races at night",
+      "I stay awake worrying"
+    ],
+    "response": "Nighttime can make worries feel louder. Try a small wind-down: dim the lights, write down tomorrow's tasks, and breathe slowly for a minute. Would you like a short breathing exercise?"
+  },
+  {
+    "id": "sleep-002",
+    "topic": "sleep",
+    "intent": "seeking_support",
+    "question": "I wake up tired even after sleeping.",
+    "examples": [
+      "I never feel rested",
+      "My sleep is not helping"
+    ],
+    "response": "Waking up tired is frustrating. Sleep quality matters as much as hours. Is anything specific waking you up - stress, noise, or screens before bed?"
+  },
+  {
+    "id": "sleep-003",
+    "topic": "sleep",
+    "intent": "seeking_support",
+    "question": "Hindi ako makatulog.",
+    "examples": [
+      "Hindi ako makatulog sa gabi",
+      "Puyat na puyat ako"
+    ],
+    "response": "Mahirap talaga kapag hindi makatulog. Subukan muna ang mabagal na paghinga at bawasan ang ilaw. Kung may gumugulo sa isip mo, sabihin mo sa akin - minsan nakakatulong kapag may nakakausap."
+  },
+  {
+    "id": "grounding-001",
+    "topic": "grounding",
+    "intent": "coping_request",
+    "question": "Can you teach me a grounding exercise?",
+    "examples": [
+      "I need a grounding exercise",
+      "How do I calm down?"
+    ],
+    "response": "Of course. Try the 5-4-3-2-1 method: name 5 things you can see, 4 you can touch, 3 you can hear, 2 you can smell, and 1 you can taste. Do you want to walk through it with me now?"
+  },
+  {
+    "id": "grounding-002",
+    "topic": "grounding",
+    "intent": "coping_request",
+    "question": "I need help calming down right now.",
+    "examples": [
+      "I can't calm down",
+      "Help me relax"
+    ],
+    "response": "Let's slow things down together. Breathe in for 4 counts, hold for 4, and out for 6. Repeat three times. Tell me how you feel after, and we can continue from there."
+  },
+  {
+    "id": "sadness-001",
+    "topic": "sadness",
+    "intent": "seeking_support",
+    "question": "I feel down and hopeless lately.",
+    "examples": [
+      "I am sad all the time",
+      "I feel empty"
+    ],
+    "response": "I'm sorry it has been feeling that heavy. You reached out, and that matters. Would it help to talk about what has been happening, or would you prefer a small grounding exercise first?"
+  },
+  {
+    "id": "sadness-002",
+    "topic": "sadness",
+    "intent": "seeking_support",
+    "question": "Malungkot ako at wala akong makausap.",
+    "examples": [
+      "Malungkot ako",
+      "Walang makausap"
+    ],
+    "response": "Nandito ako at nakikinig. Normal lang na malungkot, at hindi mo kailangang harapin ito mag-isa. Gusto mo bang ikuwento kung ano ang nangyari?"
+  },
+  {
+    "id": "greeting-001",
+    "topic": "general",
+    "intent": "greeting",
+    "question": "Hello",
+    "examples": [
+      "Hi",
+      "Kumusta",
+      "Good morning"
+    ],
+    "response": "Hello, and welcome. I'm MindBridge, your wellness companion. How are you feeling today? You can share as much or as little as you want."
+  },
+  {
+    "id": "positive-001",
+    "topic": "general",
+    "intent": "positive_feedback",
+    "question": "Thank you, I feel a bit better now.",
+    "examples": [
+      "Salamat, gumaan pakiramdam ko",
+      "That helped"
+    ],
+    "response": "I'm glad that helped a little. Be gentle with yourself today - small steps count. I'm here if you want to keep talking."
+  },
+  {
+    "id": "psychoedu-adhd-vs-depression-en",
+    "topic": "psychoeducation",
+    "intent": "psychoeducation",
+    "question": "What is the difference between ADHD and depression?",
+    "examples": [
+      "How is ADHD different from depression?",
+      "Is it ADHD or depression?"
+    ],
+    "response": "ADHD and depression can look similar at first glance, but they differ in origin. ADHD is a neurodevelopmental condition marked by ongoing inattention, impulsivity, and difficulty regulating focus or restlessness, often present since childhood. Depression is a mood condition marked by persistent low mood, loss of interest, hopelessness, and fatigue, usually lasting two weeks or more. The two can coexist, and only a qualified professional can tell them apart. If these patterns affect your daily life, a counselor or clinician can help."
+  },
+  {
+    "id": "psychoedu-adhd-vs-depression-tl",
+    "topic": "psychoeducation",
+    "intent": "psychoeducation",
+    "question": "Ano ang pagkakaiba ng ADHD at depression?",
+    "examples": [
+      "Pareho ba ang ADHD at depression?",
+      "Paano malalaman kung ADHD o depression?"
+    ],
+    "response": "Madaling pagkamalang pareho ang ADHD at depression, pero magkaiba ang pinagmulan nila. Ang ADHD ay neurodevelopmental na kondisyon - hirap sa focus, impulsivity, at pagiging restless, madalas mula pagkabata. Ang depression naman ay mood condition - matagal na lungkot, wala nang interes, pagod, at pagbabago sa tulog o gana, karaniwang dalawang linggo o mas matagal. Puwedeng magkasabay ang dalawa, at propesyonal lang ang makakapag-distinguish nito. Kung naaapektuhan na ang araw-araw mo, makakatulong ang counselor o clinician."
+  },
+  {
+    "id": "psychoedu-anxiety-vs-depression-en",
+    "topic": "psychoeducation",
+    "intent": "psychoeducation",
+    "question": "What is the difference between anxiety and depression?",
+    "examples": [
+      "How are anxiety and depression different?",
+      "Is it anxiety or depression?"
+    ],
+    "response": "Anxiety and depression often overlap, but their core experiences differ. Anxiety centers on fear, worry, and anticipating threat - racing thoughts, restlessness, tense muscles, or a rapid heartbeat. Depression centers on low mood, loss of interest, hopelessness, and low energy. Both can affect sleep, concentration, and appetite, and many people experience them together. Symptoms that persist for weeks are worth discussing with a professional."
+  },
+  {
+    "id": "psychoedu-anxiety-vs-depression-tl",
+    "topic": "psychoeducation",
+    "intent": "psychoeducation",
+    "question": "Ano ang pagkakaiba ng anxiety at depression?",
+    "examples": [
+      "Pareho ba ang anxiety at depression?",
+      "Anxiety ba o depression ito?"
+    ],
+    "response": "Madalas magkasabay ang anxiety at depression, pero magkaiba ang core experience nila. Ang anxiety ay nakatuon sa takot, pag-aalala, at paghihintay ng panganib - mabilis na isip, restlessness, tensyon sa katawan, o mabilis na tibok ng puso. Ang depression ay nakatuon sa lungkot, kawalan ng interes, kawalan ng pag-asa, at pagod. Pareho silang nakakaapekto sa tulog, focus, at gana, at maraming tao ang nararanasan silang dalawa nang sabay. Kung tumatagal ito nang linggo, mabuting kausapin ang propesyonal."
+  },
+  {
+    "id": "psychoedu-stress-vs-burnout-en",
+    "topic": "psychoeducation",
+    "intent": "psychoeducation",
+    "question": "What is the difference between stress and burnout?",
+    "examples": [
+      "Am I stressed or burned out?",
+      "How do stress and burnout differ?"
+    ],
+    "response": "Stress is a response to pressure - you may feel overwhelmed, but you usually still feel engaged, and it often eases when the pressure lifts. Burnout comes from prolonged, unmanaged stress, especially at work or school: emotional exhaustion, detachment or cynicism, and a sense that you are no longer effective. Burnout builds slowly and needs real recovery, not just a weekend break. Rest, boundaries, and support make a difference."
+  },
+  {
+    "id": "psychoedu-stress-vs-burnout-tl",
+    "topic": "psychoeducation",
+    "intent": "psychoeducation",
+    "question": "Ano ang pagkakaiba ng stress at burnout?",
+    "examples": [
+      "Stress ba o burnout ito?",
+      "Pareho ba ang stress at burnout?"
+    ],
+    "response": "Ang stress ay reaksyon sa pressure - puwedeng mabigat ang pakiramdam, pero madalas may engagement pa, at gumagaan kapag nawala ang pressure. Ang burnout ay resulta ng matagal at hindi napapamahalaang stress, lalo sa trabaho o school: pagod na pagod, parang wala nang pakialam, at pakiramdam na wala nang nagagawa. Dahan-dahan itong nabubuo at kailangan ng tunay na pahinga, hindi lang weekend. Nakakatulong ang rest, boundaries, at suporta."
+  },
+  {
+    "id": "psychoedu-panic-vs-anxiety-attack-en",
+    "topic": "psychoeducation",
+    "intent": "psychoeducation",
+    "question": "What is the difference between a panic attack and an anxiety attack?",
+    "examples": [
+      "Is a panic attack the same as an anxiety attack?",
+      "Panic attack vs anxiety attack?"
+    ],
+    "response": "A panic attack is a clinical concept: a sudden, intense surge of fear with strong physical symptoms - fast heartbeat, shortness of breath, chest tightness, dizziness - that peaks within minutes. Anxiety attack is not a formal diagnosis; it is everyday shorthand for a wave of worry or tension that often builds gradually and may be less physically intense. Both are uncomfortable but not dangerous. Slow breathing, grounding, and professional guidance can help."
+  },
+  {
+    "id": "psychoedu-panic-vs-anxiety-attack-tl",
+    "topic": "psychoeducation",
+    "intent": "psychoeducation",
+    "question": "Ano ang pagkakaiba ng panic attack at anxiety attack?",
+    "examples": [
+      "Pareho ba ang panic attack at anxiety attack?",
+      "Panic attack ba o anxiety attack?"
+    ],
+    "response": "Ang panic attack ay clinical na konsepto: bigla at matinding takot na may malakas na pisikal na sintomas - mabilis na tibok, hirap huminga, paninikip ng dibdib, hilo - na umaabot sa rurok sa loob ng ilang minuto. Ang anxiety attack ay hindi pormal na diagnosis; karaniwang tawag lang ito sa alon ng pag-aalala o tensyon na dahan-dahang bumibigat at puwedeng hindi kasing-lakas ng pisikal na sintomas. Hindi delikado ang dalawa, pero hindi komportable. Nakakatulong ang mabagal na paghinga, grounding, at gabay ng propesyonal."
+  },
+  {
+    "id": "psychoedu-bipolar-vs-mood-swings-en",
+    "topic": "psychoeducation",
+    "intent": "psychoeducation",
+    "question": "What is the difference between bipolar disorder and normal mood swings?",
+    "examples": [
+      "Is bipolar disorder just mood swings?",
+      "How do I know if my mood swings are bipolar?"
+    ],
+    "response": "Everyone has mood swings, but bipolar disorder differs in pattern and duration. Bipolar disorder involves episodes of mania or hypomania - elevated energy, less need for sleep, racing thoughts, impulsivity - lasting days to weeks, alternating with depressive episodes that last weeks or more. Ordinary mood swings usually shift within hours or days and often follow events. Only a professional can diagnose; this information is educational, not a diagnosis."
+  },
+  {
+    "id": "psychoedu-bipolar-vs-mood-swings-tl",
+    "topic": "psychoeducation",
+    "intent": "psychoeducation",
+    "question": "Ano ang pagkakaiba ng bipolar disorder at normal na mood swings?",
+    "examples": [
+      "Mood swings lang ba ang bipolar disorder?",
+      "Paano malalaman kung bipolar ang mood swings ko?"
+    ],
+    "response": "Normal lang ang mood swings, pero iba ang bipolar disorder sa pattern at tagal. Ang bipolar disorder ay may episodes ng mania o hypomania - sobrang lakas ng energy, kaunting tulog, mabilis na isip, impulsivity - na tumatagal ng ilang araw hanggang linggo, sinasalitan ng depressive episodes na linggo rin ang tagal. Ang ordinaryong mood swings ay madalas nagbabago sa loob ng oras o araw at may kasamang pangyayari. Propesyonal lang ang makakapag-diagnose; educational info lang ito."
+  }
+]

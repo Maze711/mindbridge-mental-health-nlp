@@ -4,7 +4,6 @@ import type { NextRequest } from "next/server";
 const PROTECTED_PREFIXES = [
   "/dashboard",
   "/mood",
-  "/chat",
   "/self-care",
   "/crisis",
   "/admin",
@@ -31,7 +30,6 @@ export const config = {
   matcher: [
     "/dashboard/:path*",
     "/mood/:path*",
-    "/chat/:path*",
     "/self-care/:path*",
     "/crisis/:path*",
     "/admin/:path*",
