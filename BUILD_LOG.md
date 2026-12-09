@@ -194,6 +194,33 @@ When Ollama is reachable, `/analyze` uses it with a strict non-clinical system p
 
 ---
 
+## Milestone 4: Admin/Psychologist Portal & Role-Based Controls
+
+**Status:** Complete
+**Date:** 2026-12-08
+
+### Delivered
+
+- **Backend (`server/`)**
+  - `src/routes/admin.js` mounted at `/api/admin`, every route behind `requireAuth`:
+    - `GET /api/admin/overview` (admin + psychologist) - aggregate counts (users by role, mood logs, chat sessions/messages, crisis flags, active resources) plus an anonymized distress summary (average distress, high-distress and crisis message counts).
+    - `GET /api/admin/resources`, `POST /api/admin/resources`, `PATCH /api/admin/resources/:id` (admin + psychologist) - unified hotline / self-care management using a `type` discriminator, with soft deactivation via `isActive`.
+    - `GET /api/admin/users`, `PATCH /api/admin/users/:id/role` (admin only) - user listing and role updates; an admin cannot change their own role.
+  - `src/routes/resources.js` - public `GET /api/resources` returning active hotlines and self-care resources used by `/crisis` and `/self-care`.
+- **Frontend (`client/`)**
+  - `app/admin` rebuilt as a role-adaptive portal (`AdminPortal.tsx`): Overview and Resources tabs for psychologists and admins, Users & roles tab visible only to admins.
+  - `/crisis` and `/self-care` now load live data from `GET /api/resources` with static fallbacks.
+
+### Verification
+
+- Psychologist: overview ✅, resources ✅, users -> 403.
+- Admin: user list ✅, self role change -> 400, role change + revert ✅.
+- Standard user: admin endpoints -> 403.
+- Resource create -> visible on public `/api/resources`; deactivate -> removed; self-care create -> visible.
+- `npm run build` ✅ and `npm run lint` ✅ in `client/`.
+
+---
+
 ## Milestone Template
 
 ```md
