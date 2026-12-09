@@ -161,6 +161,39 @@ When Ollama is reachable, `/analyze` uses it with a strict non-clinical system p
 
 ---
 
+## Milestone 3: PostgreSQL Persistence, Authentication & RBAC
+
+**Status:** Complete
+**Date:** 2026-12-08
+
+### Delivered
+
+- **Database** - `database/schema.sql` (users, mood_logs, chat_sessions, chat_messages, crisis_hotlines, self_care_resources) and `database/seed.sql` (PH hotlines, 4 self-care resources, 3 bcrypt test accounts). `database/migrations/001_milestone3_extensions.sql` adds `users.emergency_contact` and `chat_sessions.is_archived` / `updated_at` for existing installs.
+- **Auth API** - `POST /api/auth/register`, `POST /api/auth/login`, `GET /api/auth/me` with bcrypt hashing and 7-day JWTs; `requireAuth`, `requireRole`, and `optionalAuth` middleware.
+- **Profile API** - `GET /api/users/me`, `PATCH /api/users/me` (display name, emergency contact, password change that requires the current password).
+- **Mood API** - `GET /api/mood` (newest first), `POST /api/mood` (1-5 score, label, optional note, timestamp).
+- **Chat sessions** - `GET/POST /api/chat/sessions`, `GET /api/chat/sessions/:id/messages`, `PATCH /api/chat/sessions/:id` (rename / archive). `POST /api/chat` now persists both the user message and the AI reply (sentiment, intent, distress, crisis flag) when authenticated, while guests still get replies without persistence.
+- **Frontend** - JWT stored in `localStorage` and the `mh_token` cookie; role-based redirect after login (`/admin` for admin/psychologist, `/dashboard` for users); navbar Logout and Profile links; `/mood` tracker with persisted history; dashboard latest-mood summary; `/chat` conversations sidebar (Active/Archived tabs, load, rename, archive); `/profile` settings page; `/admin` role guard in `proxy.ts` (admin/psychologist only).
+
+### Test Accounts (password `password123`)
+
+- `user@mindbridge.test` - role `user`
+- `psychologist@mindbridge.test` - role `psychologist`
+- `admin@mindbridge.test` - role `admin`
+
+### Verification
+
+- `GET /api/health` -> database `up`, nlp `up`
+- Login + `/api/auth/me`, mood save/list, session create, authenticated chat persisted 2 messages, archive, profile update, guest chat (no session), admin login role `admin`
+- `npm run build` ✅ and `npm run lint` ✅ in `client/`
+
+### Notes
+
+- `server/.env` must contain the local PostgreSQL password in `DATABASE_URL` and a strong `JWT_SECRET` for deployment.
+- The proxy decodes the JWT payload for fast UI redirects only; the Express API enforces real authorization via `requireRole`.
+
+---
+
 ## Milestone Template
 
 ```md
