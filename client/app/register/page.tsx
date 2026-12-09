@@ -8,6 +8,12 @@ import { apiFetch } from "@/lib/api";
 import { Button } from "@/components/Button";
 import { Card } from "@/components/Card";
 import { Input } from "@/components/Input";
+import { homePathForRole, setAuthToken } from "@/lib/auth";
+
+type AuthResponse = {
+  token: string;
+  user: { id: number; fullName: string; email: string; role: string };
+};
 
 export default function RegisterPage() {
   const router = useRouter();
@@ -29,12 +35,12 @@ export default function RegisterPage() {
 
     setLoading(true);
     try {
-      const data = await apiFetch<{ token: string }>("/api/auth/register", {
+      const data = await apiFetch<AuthResponse>("/api/auth/register", {
         method: "POST",
         body: JSON.stringify({ fullName, email, password }),
       });
-      window.localStorage.setItem("mh_token", data.token);
-      router.push("/dashboard");
+      setAuthToken(data.token);
+      router.push(homePathForRole(data.user.role));
     } catch (err) {
       setError(
         err instanceof Error ? err.message : "Unable to create your account."

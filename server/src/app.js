@@ -1,8 +1,15 @@
-const express = require("express");
-const cors = require("cors");
 const dotenv = require("dotenv");
 
 dotenv.config();
+
+const express = require("express");
+const cors = require("cors");
+const { pool } = require("../db");
+const authRoutes = require("./routes/auth");
+const usersRoutes = require("./routes/users");
+const moodRoutes = require("./routes/mood");
+const chatSessionsRoutes = require("./routes/chat");
+const { optionalAuth } = require("./middleware/auth");
 
 const app = express();
 
@@ -49,8 +56,16 @@ app.get("/api/health", async (_req, res) => {
     service: "mindbridge-api",
     uptimeSeconds: Math.round(process.uptime()),
     timestamp: new Date().toISOString(),
+    database: { status: "down" },
     nlp: { status: "down", url: NLP_URL },
   };
+
+  try {
+    await pool.query("SELECT 1");
+    health.database = { status: "up" };
+  } catch (error) {
+    health.database = { status: "down", error: error.message };
+  }
 
   try {
     const nlpHealth = await fetchNlp("/health");
@@ -62,8 +77,13 @@ app.get("/api/health", async (_req, res) => {
   res.json(health);
 });
 
-app.post("/api/chat", async (req, res) => {
-  const { message, history } = req.body ?? {};
+app.use("/api/auth", authRoutes);
+app.use("/api/users", usersRoutes);
+app.use("/api/mood", moodRoutes);
+app.use("/api/chat/sessions", chatSessionsRoutes);
+
+app.post("/api/chat", optionalAuth, async (req, res) => {
+  const { message, history, sessionId } = req.body ?? {};
 
   if (typeof message !== "string" || !message.trim()) {
     return res.status(400).json({
@@ -77,11 +97,78 @@ app.post("/api/chat", async (req, res) => {
     });
   }
 
+  let session = null;
+
+  if (req.user) {
+    try {
+      if (sessionId !== undefined && sessionId !== null) {
+        const found = await pool.query(
+          "SELECT id, title FROM chat_sessions WHERE id = $1 AND user_id = $2",
+          [Number(sessionId), req.user.id]
+        );
+
+        if (found.rowCount === 0) {
+          return res.status(404).json({ error: "Chat session not found." });
+        }
+
+        session = found.rows[0];
+      } else {
+        const created = await pool.query(
+          `INSERT INTO chat_sessions (user_id, title)
+           VALUES ($1, $2)
+           RETURNING id, title`,
+          [req.user.id, message.trim().slice(0, 80)]
+        );
+        session = created.rows[0];
+      }
+    } catch (error) {
+      console.error("Chat session error:", error.message);
+      return res
+        .status(500)
+        .json({ error: "Unable to prepare the chat session." });
+    }
+  }
+
   try {
     const analysis = await fetchNlp("/analyze", {
       method: "POST",
       body: JSON.stringify({ message: message.trim(), history: history ?? [] }),
     });
+
+    if (session && req.user) {
+      try {
+        await pool.query(
+          `INSERT INTO chat_messages (session_id, user_id, sender, content)
+           VALUES ($1, $2, 'user', $3)`,
+          [session.id, req.user.id, message.trim()]
+        );
+
+        await pool.query(
+          `INSERT INTO chat_messages
+             (session_id, user_id, sender, content, sentiment, intent, distress_score, is_crisis)
+           VALUES ($1, $2, 'ai', $3, $4, $5, $6, $7)`,
+          [
+            session.id,
+            req.user.id,
+            analysis.reply,
+            analysis.sentiment,
+            analysis.intent,
+            analysis.distressScore,
+            analysis.isCrisis,
+          ]
+        );
+
+        await pool.query(
+          `UPDATE chat_sessions
+           SET updated_at = NOW(),
+               title = CASE WHEN title = 'New conversation' THEN $2 ELSE title END
+           WHERE id = $1`,
+          [session.id, message.trim().slice(0, 80)]
+        );
+      } catch (error) {
+        console.error("Chat persistence error:", error.message);
+      }
+    }
 
     return res.json({
       reply: analysis.reply,
@@ -90,6 +177,7 @@ app.post("/api/chat", async (req, res) => {
       distressScore: analysis.distressScore,
       isCrisis: analysis.isCrisis,
       hotlines: analysis.hotlines ?? [],
+      sessionId: session ? session.id : null,
     });
   } catch (error) {
     return res.status(502).json({

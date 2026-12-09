@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { Card } from "@/components/Card";
+import { LatestMoodSummary } from "./LatestMoodSummary";
 
 export const metadata: Metadata = {
   title: "Dashboard | MindBridge",
@@ -38,6 +39,9 @@ export default function DashboardPage() {
       <p className="mt-2 text-muted-foreground">
         Your wellness space, on your own pace.
       </p>
+      <div className="mt-6 max-w-md">
+        <LatestMoodSummary />
+      </div>
       <div className="mt-10 grid gap-6 sm:grid-cols-2">
         {MODULES.map((module) => (
           <Link key={module.href} href={module.href}>
