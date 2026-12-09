@@ -123,6 +123,15 @@ export default function ProfilePage() {
             <div className="mt-3">
               <Badge variant="sage">{profile?.role}</Badge>
             </div>
+            {profile &&
+            (profile.role === "admin" || profile.role === "psychologist") ? (
+              <Link
+                href="/admin"
+                className="mt-4 inline-flex h-11 items-center justify-center rounded-full bg-primary px-6 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+              >
+                Open Administrative Portal
+              </Link>
+            ) : null}
             <p className="mt-3 text-sm text-muted-foreground">
               {profile?.emergencyContact
                 ? `Emergency contact: ${profile.emergencyContact}`

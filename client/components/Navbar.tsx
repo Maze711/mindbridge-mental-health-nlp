@@ -3,7 +3,12 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useState, useSyncExternalStore } from "react";
-import { clearAuthToken, getAuthToken, subscribeToAuth } from "@/lib/auth";
+import {
+  clearAuthToken,
+  getAuthToken,
+  roleFromToken,
+  subscribeToAuth,
+} from "@/lib/auth";
 
 const NAV_ITEMS = [
   { href: "/", label: "Home" },
@@ -23,11 +28,10 @@ export function Navbar() {
   const pathname = usePathname();
   const router = useRouter();
   const [open, setOpen] = useState(false);
-  const isAuthenticated = useSyncExternalStore(
-    subscribeToAuth,
-    () => Boolean(getAuthToken()),
-    () => false
-  );
+  const token = useSyncExternalStore(subscribeToAuth, getAuthToken, () => null);
+  const isAuthenticated = Boolean(token);
+  const role = token ? roleFromToken(token) : null;
+  const canAccessPortal = role === "admin" || role === "psychologist";
 
   function handleLogout() {
     clearAuthToken();
@@ -64,6 +68,18 @@ export function Navbar() {
         <div className="hidden items-center gap-2 md:flex">
           {isAuthenticated ? (
             <>
+              {canAccessPortal ? (
+                <Link
+                  href="/admin"
+                  className={`rounded-full px-4 py-2 text-sm font-medium transition-colors ${
+                    isActive(pathname, "/admin")
+                      ? "bg-foreground text-background"
+                      : "text-muted-foreground hover:text-foreground"
+                  }`}
+                >
+                  Portal
+                </Link>
+              ) : null}
               <Link
                 href="/profile"
                 className="rounded-full px-4 py-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
@@ -139,9 +155,22 @@ export function Navbar() {
               </Link>
             ))}
           </div>
-          <div className="mt-3 flex items-center gap-2 border-t border-border pt-3">
+          <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-border pt-3">
             {isAuthenticated ? (
               <>
+                {canAccessPortal ? (
+                  <Link
+                    href="/admin"
+                    onClick={() => setOpen(false)}
+                    className={`rounded-full px-4 py-2 text-sm font-medium transition-colors ${
+                      isActive(pathname, "/admin")
+                        ? "bg-foreground text-background"
+                        : "text-muted-foreground hover:text-foreground"
+                    }`}
+                  >
+                    Portal
+                  </Link>
+                ) : null}
                 <Link
                   href="/profile"
                   onClick={() => setOpen(false)}

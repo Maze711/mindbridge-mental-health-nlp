@@ -9,6 +9,8 @@ const authRoutes = require("./routes/auth");
 const usersRoutes = require("./routes/users");
 const moodRoutes = require("./routes/mood");
 const chatSessionsRoutes = require("./routes/chat");
+const adminRoutes = require("./routes/admin");
+const resourcesRoutes = require("./routes/resources");
 const { optionalAuth } = require("./middleware/auth");
 
 const app = express();
@@ -81,6 +83,8 @@ app.use("/api/auth", authRoutes);
 app.use("/api/users", usersRoutes);
 app.use("/api/mood", moodRoutes);
 app.use("/api/chat/sessions", chatSessionsRoutes);
+app.use("/api/admin", adminRoutes);
+app.use("/api/resources", resourcesRoutes);
 
 app.post("/api/chat", optionalAuth, async (req, res) => {
   const { message, history, sessionId } = req.body ?? {};

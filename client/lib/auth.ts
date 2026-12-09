@@ -35,3 +35,25 @@ export function subscribeToAuth(callback: () => void) {
 export function homePathForRole(role: string): string {
   return role === "admin" || role === "psychologist" ? "/admin" : "/dashboard";
 }
+
+export function roleFromToken(token: string): string | null {
+  try {
+    const payload = token.split(".")[1];
+    if (!payload) return null;
+
+    const normalized = payload.replace(/-/g, "+").replace(/_/g, "/");
+    const padded = normalized.padEnd(
+      normalized.length + ((4 - (normalized.length % 4)) % 4),
+      "="
+    );
+    const decoded = JSON.parse(atob(padded)) as {
+      role?: string;
+      exp?: number;
+    };
+
+    if (decoded.exp && decoded.exp * 1000 < Date.now()) return null;
+    return decoded.role ?? null;
+  } catch {
+    return null;
+  }
+}
