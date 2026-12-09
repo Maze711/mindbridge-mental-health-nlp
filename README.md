@@ -62,7 +62,7 @@ The Express API is not yet available; auth and chat requests will fail gracefull
 - [x] Milestone 1 - Frontend UI baseline and design system
 - [x] Milestone 2 - Express + Prisma backend (auth, roles, mood tracking, chat relay)
 - [x] Milestone 3 - Python FastAPI NLP engine (sentiment, intent, crisis detection)
-- [ ] Milestone 4 - Integration, crisis workflow, admin/psychologist portal
+- [x] Milestone 4 - Integration, crisis workflow, admin/psychologist portal
 - [ ] Milestone 5 - Testing (alpha/beta) and evaluation (ISO/IEC 25010, TAM)
 
 ## Repository Structure
